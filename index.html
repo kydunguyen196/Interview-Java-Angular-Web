@@ -221,6 +221,7 @@
       gap: 8px;
     }
     .menu-toggle { display: inline-flex; }
+    html, body { overflow-x: hidden; }   /* guard chống cuộn ngang ngoài ý muốn */
     .sidebar {
       position: fixed; left: 0; top: 0; height: 100%; width: min(86vw, 320px); z-index: 100;
       background: var(--bg); transform: translateX(-100%); transition: transform .25s;
@@ -248,8 +249,8 @@
     main { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
     .brand { font-size: 15px; }
     .brand span[style] { display: none; }            /* hide "Middle" subtitle */
-    .progress-wrap { padding: 6px 12px 0; }
-    .progress-label { font-size: 11px; display: inline; }
+    .progress-wrap { padding: 6px 12px 0; overflow: hidden; }
+    .progress-label { display: none; }   /* tránh nowrap đẩy body rộng quá viewport */
     .topic-header h2 { font-size: 20px; }
     .hint-bar { display: none; }                     /* keyboard hints irrelevant on touch */
 
@@ -3838,6 +3839,221 @@ it('gọi getUsers khi init', () => {
     /*ANGULAR_INSERT*/
   ]
 };
+
+/* ============================================================
+   DỮ LIỆU — KỸ NĂNG PHỎNG VẤN (dùng chung cho cả Java & Angular)
+   ============================================================ */
+const INTERVIEW_SKILLS = {
+  group: "Nhóm 6: Kỹ năng phỏng vấn & Thực chiến",
+  topics: [
+    {
+      id: "gen-hr", name: "HR & Câu hỏi mở đầu",
+      questions: [
+        {
+          q: "Hãy giới thiệu về bản thân bạn?",
+          tag: "basic",
+          answer: `<p>Đây là câu mở màn — mục tiêu là tạo ấn tượng đầu trong 60–90 giây, KHÔNG đọc lại CV. Dùng công thức <b>Present → Past → Future</b>:</p>
+<ul>
+<li><b>Hiện tại:</b> vị trí, công nghệ chính, phạm vi trách nhiệm. VD: "Em là Java Backend ~2 năm, chủ yếu Spring Boot + PostgreSQL cho hệ thống thương mại điện tử."</li>
+<li><b>Quá khứ:</b> 1–2 thành tựu nổi bật, có con số. VD: "Em từng tối ưu API giảm thời gian phản hồi từ 1.2s xuống 300ms bằng cách fix N+1 và thêm cache."</li>
+<li><b>Tương lai:</b> vì sao quan tâm vị trí này, định hướng. VD: "Em muốn làm sâu hơn về microservices, và JD của anh/chị rất khớp."</li>
+</ul>
+<p>Giữ trong 1–2 phút, nói về điều liên quan đến công việc đang ứng tuyển.</p>`,
+          tip: "Chuẩn bị sẵn và luyện nói thành tiếng. Tránh kể chuyện đời tư dài dòng. Luôn chốt bằng lý do bạn phù hợp với vị trí — đó là cầu nối để interviewer hỏi tiếp đúng điểm mạnh của bạn."
+        },
+        {
+          q: "Điểm mạnh và điểm yếu lớn nhất của bạn là gì?",
+          tag: "basic",
+          answer: `<p><b>Điểm mạnh:</b> chọn điểm liên quan trực tiếp tới công việc và có DẪN CHỨNG. Đừng nói chung chung "em chăm chỉ". VD: "Em mạnh về debug — lần gần nhất em truy ra một memory leak production bằng heap dump trong nửa ngày."</p>
+<p><b>Điểm yếu:</b> nói điểm yếu THẬT nhưng không chí mạng với vị trí, kèm việc bạn đang cải thiện. VD: "Trước đây em ngại nói trước đám đông nên ngại trình bày giải pháp; em đã chủ động nhận phần demo sprint để rèn, giờ đã thoải mái hơn."</p>
+<p>Công thức điểm yếu: <b>Điểm yếu + Tác động + Hành động cải thiện + Kết quả.</b></p>`,
+          tip: "Tối kỵ câu trả lời 'điểm yếu của em là quá cầu toàn / làm việc quá chăm' — interviewer nghe nhàm và biết là né tránh. Một điểm yếu thật + cách khắc phục cho thấy bạn có khả năng tự nhận thức (self-awareness), điều nhà tuyển dụng đánh giá rất cao."
+        },
+        {
+          q: "Tại sao bạn nghỉ việc ở công ty cũ / muốn chuyển việc?",
+          tag: "basic",
+          answer: `<p>Nguyên tắc vàng: <b>KHÔNG nói xấu công ty cũ, sếp cũ hay đồng nghiệp.</b> Hướng câu trả lời về phía trước (điều bạn muốn) thay vì phía sau (điều bạn ghét).</p>
+<ul>
+<li>Tốt: "Em muốn tìm môi trường có hệ thống lớn hơn / dùng công nghệ X / có cơ hội phát triển lên senior."</li>
+<li>Tốt: "Dự án cũ đã ổn định và ít thử thách kỹ thuật mới, em muốn tiếp tục học hỏi."</li>
+<li>Tránh: "Sếp cũ tệ", "lương thấp quá", "đồng nghiệp khó chịu" — dù là thật.</li>
+</ul>`,
+          tip: "Nếu lý do thật là lương/môi trường tiêu cực, hãy diễn đạt theo hướng tích cực: 'tìm cơ hội xứng đáng hơn với năng lực' thay vì chê bai. Người phỏng vấn để ý cách bạn nói về nơi cũ — đó là dự báo cách bạn sẽ nói về họ sau này."
+        },
+        {
+          q: "Mức lương mong muốn của bạn là bao nhiêu?",
+          tag: "mid",
+          answer: `<p>Chiến lược:</p>
+<ul>
+<li><b>Nghiên cứu trước:</b> tham khảo khoảng lương thị trường cho vị trí/level của bạn (qua bạn bè, ITviec, TopDev...).</li>
+<li><b>Đưa khoảng (range), không đưa con số cứng:</b> VD "Em mong muốn trong khoảng X–Y triệu, tùy phạm vi công việc và phúc lợi tổng thể."</li>
+<li><b>Neo vào giá trị:</b> gắn con số với năng lực và những gì bạn mang lại, không chỉ "em cần tiền".</li>
+<li>Nếu bị hỏi sớm khi chưa rõ JD, có thể hỏi ngược: "Anh/chị có thể chia sẻ khoảng ngân sách cho vị trí này không ạ?"</li>
+</ul>`,
+          tip: "Đừng hét giá quá thấp vì sợ trượt — khó tăng lại sau khi đã chốt. Cũng đừng đưa con số khi chưa hiểu rõ phạm vi công việc. Một range hợp lý kèm sự tự tin về năng lực cho thấy bạn biết giá trị của mình."
+        },
+        {
+          q: "Bạn có câu hỏi nào cho chúng tôi không?",
+          tag: "basic",
+          answer: `<p>LUÔN LUÔN có câu hỏi — trả lời "dạ không" là một điểm trừ (tỏ ra thiếu quan tâm). Câu hỏi tốt thể hiện bạn nghĩ nghiêm túc về công việc:</p>
+<ul>
+<li>Về công việc: "Một ngày làm việc điển hình của vị trí này như thế nào?", "Dự án đầu tiên em sẽ tham gia là gì?"</li>
+<li>Về kỹ thuật: "Team đang dùng quy trình review/CI-CD ra sao?", "Thách thức kỹ thuật lớn nhất team đang gặp là gì?"</li>
+<li>Về phát triển: "Lộ trình thăng tiến / cơ hội học hỏi ở đây thế nào?"</li>
+<li>Về văn hóa: "Cách team xử lý khi sản phẩm có sự cố production?"</li>
+</ul>`,
+          tip: "Tránh hỏi ngay về nghỉ phép, về sớm, hay thưởng ở câu đầu tiên. Hỏi về kỹ thuật và sự phát triển cho thấy bạn nghiêm túc với nghề. Chuẩn bị sẵn 3–4 câu vì có thể vài câu đã được trả lời trong buổi nói chuyện."
+        }
+      ]
+    },
+    {
+      id: "gen-star", name: "Câu hỏi tình huống (STAR)",
+      questions: [
+        {
+          q: "Phương pháp STAR để trả lời câu hỏi hành vi là gì?",
+          tag: "basic",
+          answer: `<p><b>STAR</b> là khung trả lời câu hỏi hành vi (behavioral) một cách có cấu trúc, dễ theo dõi:</p>
+<ul>
+<li><b>S — Situation:</b> bối cảnh ngắn gọn (dự án gì, vai trò gì).</li>
+<li><b>T — Task:</b> nhiệm vụ/thách thức cụ thể bạn phải giải quyết.</li>
+<li><b>A — Action:</b> HÀNH ĐỘNG cụ thể BẠN đã làm (dùng "em", không phải "team"). Đây là phần quan trọng nhất.</li>
+<li><b>R — Result:</b> kết quả, tốt nhất có con số ("giảm 40% lỗi", "kịp deadline").</li>
+</ul>
+<p>Áp dụng cho mọi câu "Hãy kể về một lần bạn...".</p>`,
+          tip: "Phần Action nên chiếm ~60% câu trả lời và dùng ngôi 'tôi/em' để làm rõ đóng góp cá nhân. Chuẩn bị trước 3–4 câu chuyện thật từ dự án của bạn, mỗi chuyện có thể tái sử dụng cho nhiều câu hỏi khác nhau."
+        },
+        {
+          q: "Kể về một lần bạn gặp mâu thuẫn với đồng nghiệp và cách xử lý?",
+          tag: "mid",
+          answer: `<p>Mục tiêu của câu này: đánh giá kỹ năng giao tiếp, EQ, khả năng làm việc nhóm — KHÔNG phải xem ai đúng ai sai. Trả lời theo STAR:</p>
+<ul>
+<li><b>S/T:</b> mô tả bất đồng kỹ thuật (VD: tranh luận chọn REST hay GraphQL, hay coding convention) — chọn mâu thuẫn về CÔNG VIỆC, không phải cá nhân.</li>
+<li><b>A:</b> nhấn mạnh bạn lắng nghe quan điểm đối phương, đưa dữ liệu/bằng chứng, đề xuất họp ngắn hoặc làm POC để quyết định khách quan.</li>
+<li><b>R:</b> đạt được đồng thuận, quan hệ vẫn tốt, dự án tiến triển.</li>
+</ul>`,
+          tip: "Đừng chọn câu chuyện mà bạn 'thắng' đối phương. Hãy thể hiện bạn tôn trọng góc nhìn khác và hướng tới giải pháp tốt nhất cho sản phẩm. Câu chốt hay: 'Em tách bạch giữa con người và vấn đề — bất đồng về giải pháp là chuyện bình thường.'"
+        },
+        {
+          q: "Kể về một lần bạn thất bại hoặc gây ra lỗi nghiêm trọng?",
+          tag: "mid",
+          answer: `<p>Đây là câu kiểm tra sự trung thực và khả năng học hỏi. ĐỪNG nói "em chưa từng thất bại". Trả lời STAR:</p>
+<ul>
+<li><b>S/T:</b> một lỗi thật nhưng có thể nói được (VD: deploy thiếu config gây down service 20 phút, hay sót edge case).</li>
+<li><b>A:</b> bạn phát hiện/được báo lỗi → rollback hoặc hotfix nhanh → tìm root cause.</li>
+<li><b>R:</b> đã khắc phục, và quan trọng nhất: <b>bài học</b> + biện pháp ngăn tái diễn (thêm test, checklist deploy, CI gate).</li>
+</ul>`,
+          tip: "Phần giá trị nhất là 'bạn học được gì và thay đổi gì sau đó'. Interviewer muốn thấy bạn nhận trách nhiệm (không đổ lỗi) và biến thất bại thành cải tiến quy trình. Đó là dấu hiệu của một kỹ sư trưởng thành."
+        },
+        {
+          q: "Bạn xử lý thế nào khi có nhiều deadline cùng lúc / áp lực cao?",
+          tag: "mid",
+          answer: `<p>Câu này đánh giá kỹ năng quản lý thời gian và ưu tiên. Trình bày một quy trình rõ ràng:</p>
+<ul>
+<li><b>Ưu tiên:</b> phân loại theo độ quan trọng × khẩn cấp (ma trận Eisenhower), hoặc theo tác động nghiệp vụ.</li>
+<li><b>Giao tiếp sớm:</b> nếu không kịp tất cả, chủ động báo PM/lead để điều chỉnh kỳ vọng — KHÔNG im lặng đến phút chót.</li>
+<li><b>Chia nhỏ:</b> tách task lớn thành phần nhỏ, làm phần tạo giá trị trước (MVP).</li>
+<li><b>Tập trung:</b> giảm context-switching, xử lý dứt điểm từng việc.</li>
+</ul>`,
+          tip: "Điểm cộng lớn nhất là 'giao tiếp chủ động khi có nguy cơ trễ'. Nhà tuyển dụng sợ nhất là dev âm thầm ôm việc rồi trễ deadline mà không báo. Hãy minh họa bằng một tình huống thật theo STAR."
+        }
+      ]
+    },
+    {
+      id: "gen-eng", name: "Kỹ thuật chung & Thực chiến",
+      questions: [
+        {
+          q: "Quy trình Git của bạn ra sao? Giải thích Git flow / trunk-based?",
+          tag: "mid",
+          answer: `<p><b>Branch model phổ biến:</b></p>
+<ul>
+<li><b>Git Flow:</b> <code>main</code> (production), <code>develop</code>, <code>feature/*</code>, <code>release/*</code>, <code>hotfix/*</code>. Phù hợp release theo chu kỳ.</li>
+<li><b>Trunk-based / GitHub Flow:</b> nhánh ngắn từ <code>main</code>, merge nhanh qua PR + CI. Phù hợp CI/CD liên tục (phổ biến hơn hiện nay).</li>
+</ul>
+<p><b>Khái niệm cần nắm:</b> <code>merge</code> vs <code>rebase</code> (rebase cho lịch sử thẳng nhưng không rebase nhánh đã push chung); <code>cherry-pick</code>; cách giải quyết conflict; squash commit khi merge PR.</p>`,
+          code: `git checkout -b feature/login        # tạo nhánh feature
+git add . && git commit -m "feat: add login"
+git pull --rebase origin main         # cập nhật main, lịch sử thẳng
+# ... đẩy lên và tạo Pull Request, chờ review + CI ...
+git checkout main && git merge --squash feature/login`,
+          tip: "Nắm chắc khác biệt merge vs rebase và 'không bao giờ rebase nhánh đã chia sẻ với người khác'. Biết viết commit message rõ ràng (convention như Conventional Commits: feat/fix/refactor) là điểm cộng cho làm việc nhóm."
+        },
+        {
+          q: "CI/CD là gì? Một pipeline điển hình gồm các bước nào?",
+          tag: "mid",
+          answer: `<p><b>CI (Continuous Integration):</b> mỗi commit/PR được tự động build + test để phát hiện lỗi sớm. <b>CD (Continuous Delivery/Deployment):</b> tự động đưa code đã qua kiểm thử lên môi trường (staging/production).</p>
+<p><b>Pipeline điển hình:</b></p>
+<ul>
+<li>1. <b>Checkout</b> code khi có push/PR.</li>
+<li>2. <b>Build</b> (Maven/Gradle, npm build).</li>
+<li>3. <b>Test</b>: unit test, integration test, đo coverage.</li>
+<li>4. <b>Static analysis</b>: lint, SonarQube, security scan.</li>
+<li>5. <b>Package</b>: tạo artifact / Docker image.</li>
+<li>6. <b>Deploy</b>: lên staging (tự động) → production (có thể cần approval).</li>
+</ul>
+<p>Công cụ: GitHub Actions, GitLab CI, Jenkins.</p>`,
+          tip: "Bạn không cần là DevOps, nhưng biết pipeline giúp bạn hiểu vì sao 'CI fail' là chặn merge. Nhấn mạnh giá trị: phát hiện lỗi sớm, release an toàn và lặp lại được, giảm thao tác thủ công dễ sai."
+        },
+        {
+          q: "Bạn debug một sự cố trên production như thế nào?",
+          tag: "mid",
+          answer: `<p>Trình bày một quy trình bình tĩnh, có hệ thống — đây là điều interviewer muốn thấy:</p>
+<ul>
+<li><b>1. Khoanh vùng & giảm thiệt hại trước:</b> mức độ ảnh hưởng? Có cần rollback/feature flag tắt ngay không?</li>
+<li><b>2. Thu thập dữ liệu:</b> log (correlation id), metrics (CPU, memory, latency), error tracking (Sentry), gần đây có deploy/đổi config gì không.</li>
+<li><b>3. Tái hiện:</b> cố gắng reproduce ở staging với dữ liệu tương tự.</li>
+<li><b>4. Tìm root cause:</b> theo bằng chứng, không đoán mò; phân tích stack trace, thu hẹp dần.</li>
+<li><b>5. Fix + verify + hậu kiểm:</b> hotfix, thêm test cho case đó, viết postmortem để ngăn tái diễn.</li>
+</ul>`,
+          tip: "Nhấn mạnh thứ tự ưu tiên: 'cầm máu' (giảm tác động cho user) TRƯỚC, tìm nguyên nhân gốc SAU. Việc nhắc tới log có correlation id, metrics, và postmortem không-đổ-lỗi cho thấy bạn có tư duy vận hành sản phẩm thực tế."
+        },
+        {
+          q: "REST API tốt cần tuân thủ những nguyên tắc nào? Các HTTP status code quan trọng?",
+          tag: "mid",
+          answer: `<p><b>Nguyên tắc REST:</b> tài nguyên là danh từ số nhiều (<code>/users/123/orders</code>), dùng đúng HTTP method theo ngữ nghĩa, stateless, versioning (<code>/api/v1</code>), phân trang cho list lớn, trả lỗi thống nhất.</p>
+<table>
+<tr><th>Method</th><th>Ý nghĩa</th><th>Idempotent?</th></tr>
+<tr><td>GET</td><td>Đọc</td><td>Có</td></tr>
+<tr><td>POST</td><td>Tạo mới</td><td>Không</td></tr>
+<tr><td>PUT</td><td>Thay thế toàn bộ</td><td>Có</td></tr>
+<tr><td>PATCH</td><td>Cập nhật một phần</td><td>Không (thường)</td></tr>
+<tr><td>DELETE</td><td>Xóa</td><td>Có</td></tr>
+</table>
+<p><b>Status code:</b> 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable, 429 Too Many Requests, 500 Internal Error, 503 Unavailable.</p>`,
+          tip: "Phân biệt rõ 401 (chưa xác thực — chưa đăng nhập) vs 403 (đã xác thực nhưng không có quyền). Hiểu 'idempotent' (gọi nhiều lần cho kết quả như một lần) là điểm hay được hỏi — quan trọng cho retry an toàn."
+        },
+        {
+          q: "Mục đích của code review là gì? Bạn review code thế nào?",
+          tag: "mid",
+          answer: `<p><b>Mục đích:</b> không chỉ bắt bug — mà còn chia sẻ kiến thức, giữ chất lượng/đồng nhất codebase, và là cơ hội học hỏi hai chiều.</p>
+<p><b>Khi review, mình chú ý:</b></p>
+<ul>
+<li><b>Tính đúng đắn:</b> logic, edge case, xử lý lỗi, null.</li>
+<li><b>Khả năng đọc/bảo trì:</b> tên biến, hàm rõ nghĩa, không phức tạp thừa.</li>
+<li><b>Bảo mật & hiệu năng:</b> SQL injection, N+1 query, leak resource.</li>
+<li><b>Test:</b> có test cho thay đổi không.</li>
+</ul>
+<p><b>Văn hóa review:</b> góp ý vào CODE chứ không vào người, giải thích "tại sao", phân biệt "phải sửa" với "gợi ý (nit)".</p>`,
+          tip: "Khi NHẬN review: đừng tự ái, coi feedback là cách tốt lên. Khi GỬI review: PR nhỏ, mô tả rõ thay đổi để người review dễ duyệt. Thể hiện được cả hai phía cho thấy bạn làm việc nhóm tốt — điều mà mọi team đều cần."
+        },
+        {
+          q: "Bạn ước lượng (estimate) thời gian cho một task như thế nào?",
+          tag: "mid",
+          answer: `<p>Cách tiếp cận có cấu trúc:</p>
+<ul>
+<li><b>Làm rõ yêu cầu trước:</b> hỏi để hiểu đúng scope, tránh estimate khi còn mơ hồ.</li>
+<li><b>Chia nhỏ (breakdown):</b> tách task lớn thành các phần (code, test, review, deploy) rồi cộng lại — chính xác hơn đoán tổng.</li>
+<li><b>Tính cả việc ẩn:</b> viết test, code review, fix bug, họp, rủi ro phụ thuộc bên ngoài.</li>
+<li><b>Dùng buffer hợp lý:</b> cho phần không chắc chắn, và giao tiếp đây là ước lượng có sai số.</li>
+</ul>`,
+          tip: "Trung thực quan trọng hơn 'nói cho hài lòng'. Nếu chưa rõ, hãy nói 'em cần spike/POC nửa ngày để estimate chính xác' thay vì hứa đại. Việc tính cả thời gian test + review cho thấy bạn estimate thực tế chứ không chỉ tính lúc code."
+        }
+      ]
+    }
+  ]
+};
+// Gắn nhóm kỹ năng phỏng vấn dùng chung vào cả hai ngôn ngữ
+CURRICULUM.java.push(INTERVIEW_SKILLS);
+CURRICULUM.angular.push(INTERVIEW_SKILLS);
 
 /* ============================================================
    APP LOGIC
